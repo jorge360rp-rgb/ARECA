@@ -603,12 +603,12 @@
     for (const group of document.querySelectorAll('[data-reveal]')) {
       const items = group.querySelectorAll('[data-reveal-item]');
       (items.length ? [...items] : [group]).forEach((item, index) => {
-        if (item.closest('#servicios, #tarifas, #simulador')) return;
+        if (item.closest('#servicios, #tarifas')) return;
         targets.set(item, Math.min(index, 4));
       });
     }
     document.querySelectorAll(`${headingSelector}, ${lineSelector}, ${media}`).forEach((item) => {
-      if (item.closest('#servicios, #tarifas, #simulador')) return;
+      if (item.closest('#servicios, #tarifas')) return;
       if (item.closest('[data-sequence-item]') && sequenceMotion.matches) return;
       if (!reducedMotion.matches) {
         if (item.matches(headingSelector)) item.classList.add('is-letter-pending');
@@ -989,59 +989,6 @@
         }
       });
     }
-  }
-
-  const planner = document.querySelector('.planner');
-  if (planner) {
-    const controls = planner.querySelector('.planner-controls');
-    const result = planner.querySelector('.ticket-result');
-    const currency = new Intl.NumberFormat('es-ES', {
-      style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2,
-    });
-    const prices = new Map([...document.querySelectorAll('[data-session-price]')].map(row => [
-      row.dataset.sessionPrice, Number(row.querySelector('.tarifas-price').textContent.replace('€', '').trim().replace(',', '.')),
-    ]));
-    function updateTicket() {
-      const service = controls.querySelector('[name="planner-service"]:checked').value;
-      controls.querySelectorAll('[data-for]').forEach(group => { group.hidden = group.dataset.for !== service; });
-      planner.querySelector('.ticket-head span').textContent = service === 'fisio' ? 'Fisioterapia' : 'Pilates máquinas';
-      const stamps = planner.querySelector('.ticket-stamps');
-      stamps.hidden = false;
-      if (service === 'pilates') {
-        const plan = controls.querySelector('[name="pilates-plan"]:checked').value;
-        const key = 'pilates-' + plan;
-        const row = document.querySelector('[data-session-price="' + key + '"]');
-        const price = prices.get(key);
-        result.querySelector('.ticket-selection').textContent = row.querySelector('.tarifas-name').textContent;
-        result.querySelector('.ticket-total').textContent = currency.format(price);
-        result.querySelector('.ticket-rate').textContent = plan === 'monthly' ? 'Al mes · 2 clases por semana'
-          : plan === 'pack' ? currency.format(price / 8) + ' por clase' : 'Por clase';
-        result.querySelector('.ticket-difference').textContent = plan === 'pack'
-          ? 'Ahorras ' + currency.format(prices.get('pilates-single') * 8 - price) + ' frente a 8 clases sueltas.'
-          : row.querySelector('small').textContent;
-        stamps.hidden = plan === 'monthly';
-        stamps.querySelectorAll('i').forEach((stamp, index) => stamp.classList.toggle('filled', plan === 'pack' || index === 0));
-        return;
-      }
-      const minutes = controls.querySelector('[name="minutes"]:checked').value;
-      const visits = Number(controls.querySelector('[name="visits"]:checked').value);
-      const price = prices.get(minutes + '-' + visits);
-      const savings = visits * prices.get(minutes + '-1') - price;
-      result.querySelector('.ticket-selection').textContent = visits + (visits === 1 ? ' sesión de ' : ' sesiones de ') + minutes + ' minutos';
-      result.querySelector('.ticket-total').textContent = currency.format(price);
-      result.querySelector('.ticket-rate').textContent = currency.format(price / visits) + ' por sesión';
-      result.querySelector('.ticket-difference').textContent = savings
-        ? 'Ahorras ' + currency.format(savings) + ' frente a ' + visits + ' sesiones sueltas.' : 'Precio de una sesión individual.';
-      planner.querySelectorAll('.ticket-stamps i').forEach((stamp, index) => stamp.classList.toggle('filled', index < visits));
-    }
-    controls.hidden = false;
-    updateTicket();
-    controls.addEventListener('change', () => {
-      updateTicket();
-      result.getAnimations().forEach(animation => animation.cancel());
-      if (!reducedMotion.matches) result.animate({ translate: ['0 5px', '0 0'] }, { duration: 320, easing: 'ease-out' });
-    });
-    planner.querySelector('.planner-link').addEventListener('click', () => document.getElementById('tab-' + controls.querySelector('[name="planner-service"]:checked').value).click());
   }
 
   const tarifas = document.querySelector('.tarifas');

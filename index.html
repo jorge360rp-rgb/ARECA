@@ -76,7 +76,6 @@
         <nav aria-label="Principal" class="header-nav">
           <a class="header-link" href="#servicios">Servicios</a>
           <a class="header-link" href="#metodo">Método</a>
-          <a class="header-link" href="#simulador">Simulador</a>
           <a class="header-link" href="#tarifas">Tarifas</a>
           <a class="header-link" href="#preguntas">Preguntas</a>
         </nav>
@@ -125,21 +124,6 @@
           ></a>
           <a href="#metodo"
             >Método
-            <svg
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M6 18 18 6M7 6h11v11"></path></svg
-          ></a>
-          <a href="#simulador"
-            >Simulador
             <svg
               aria-hidden="true"
               width="18"
@@ -438,45 +422,6 @@
           </div>
         </div>
       </section>
-      <section class="wrap section section-card planner" id="simulador" aria-labelledby="planner-title" tabindex="-1">
-        <span class="planner-anchor" id="equipo"></span><span class="planner-anchor" id="equipo-detalle"></span>
-        <div class="planner-copy">
-          <p class="eyebrow">Simulador de tarifas</p>
-          <h2 id="planner-title">Haz tus<br>cuentas.</h2>
-          <p>Compara sesiones de fisioterapia y clases de pilates para encontrar la modalidad que encaja contigo.</p>
-          <div class="planner-controls" hidden>
-            <fieldset class="planner-service"><legend>Servicio</legend>
-              <label><input type="radio" name="planner-service" value="fisio" checked><span>Fisioterapia</span></label>
-              <label><input type="radio" name="planner-service" value="pilates"><span>Pilates máquinas</span></label>
-            </fieldset>
-            <fieldset data-for="fisio"><legend>Duración de la sesión</legend>
-              <label><input type="radio" name="minutes" value="30"><span>30 min</span></label>
-              <label><input type="radio" name="minutes" value="60" checked><span>60 min</span></label>
-            </fieldset>
-            <fieldset data-for="fisio"><legend>Número de sesiones</legend>
-              <label><input type="radio" name="visits" value="1"><span>1</span></label>
-              <label><input type="radio" name="visits" value="4" checked><span>4</span></label>
-              <label><input type="radio" name="visits" value="8"><span>8</span></label>
-            </fieldset>
-            <fieldset data-for="pilates" hidden><legend>Modalidad de pilates</legend>
-              <label><input type="radio" name="pilates-plan" value="single" checked><span>Clase suelta</span></label>
-              <label><input type="radio" name="pilates-plan" value="pack"><span>Bono de 8</span></label>
-              <label><input type="radio" name="pilates-plan" value="monthly"><span>Mensual</span></label>
-            </fieldset>
-          </div>
-          <a href="#tarifas" class="text-link planner-link">Ver tarifas <span aria-hidden="true">↘</span></a>
-        </div>
-        <div class="session-ticket">
-          <div class="ticket-head"><b>ARECA</b><span>Fisioterapia</span></div>
-          <div class="ticket-result" aria-live="polite" aria-atomic="true">
-            <p class="ticket-selection">4 sesiones de 60 minutos</p>
-            <strong class="ticket-total">170 €</strong>
-            <p class="ticket-rate">42,50 € por sesión</p>
-            <p class="ticket-difference">Ahorras 10 € frente a cuatro sesiones sueltas.</p>
-          </div>
-          <div class="ticket-stamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-      </section>
       <section
         class="wrap section section-card tarifas"
         id="tarifas"
@@ -719,7 +664,7 @@
               <label class="consent"
                 ><input type="checkbox" required="" name="consent" /><span
                   >He leído la
-                  <a href="./privacidad.html" target="_blank" rel="noopener"
+                  <a href="./legal.html#privacidad" target="_blank" rel="noopener"
                     >política de privacidad</a
                   >
                   y consiento el uso de estos datos para responder a mi
@@ -916,11 +861,11 @@
         <div class="footer-bottom">
           <span>© <span data-year>2026</span> ARECA Fisioterapia</span>
           <div>
-            <a href="./aviso-legal.html" target="_blank" rel="noopener"
+            <a href="./legal.html#aviso-legal" target="_blank" rel="noopener"
               >Aviso legal</a
-            ><a href="./privacidad.html" target="_blank" rel="noopener"
+            ><a href="./legal.html#privacidad" target="_blank" rel="noopener"
               >Privacidad</a
-            ><a href="./cookies.html" target="_blank" rel="noopener">Cookies</a>
+            ><a href="./legal.html#cookies" target="_blank" rel="noopener">Cookies</a>
           </div>
         </div>
       </div>
@@ -936,7 +881,7 @@
         <h2 id="cookie-title">Preferencias de cookies</h2>
         <p>
           Google Maps es opcional. Puedes cambiar tu decisión en la
-          <a href="./cookies.html" target="_blank" rel="noopener"
+          <a href="./legal.html#cookies" target="_blank" rel="noopener"
             >política de cookies</a
           >.
         </p>

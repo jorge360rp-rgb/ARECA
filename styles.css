@@ -2221,85 +2221,10 @@ main#contenido {
 #servicios .image-note { border-radius: 999px; }
 
 /* Simulador y ficha de sesiones */
-.planner.section-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
-  gap: clamp(2rem, 7vw, 8rem);
-  align-items: center;
-  background: var(--color-menta);
-}
-.planner-anchor { position: absolute; top: 0; }
-.planner h2 {
-  margin: .18em 0 .22em;
-  font: 700 clamp(3.6rem, 7.8vw, 9rem)/.87 var(--font-display);
-  letter-spacing: -.055em;
-}
-.planner-copy > p:not(.eyebrow) { max-width: 34ch; font-size: clamp(1rem, 1.4vw, 1.3rem); }
-.planner-controls { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin-block: 1.8rem; }
-.planner-controls fieldset { margin: 0; padding: 0; border: 0; }
-.planner-controls legend { padding: 0; margin-bottom: .55rem; font-weight: 700; }
-.planner-controls label { position: relative; display: inline-block; cursor: pointer; }
-.planner-controls input { position: absolute; opacity: 0; }
-.planner-controls label span {
-  display: inline-grid;
-  min-width: 2.8rem;
-  min-height: 2.8rem;
-  padding-inline: .85rem;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 2rem;
-}
-.planner-controls input:checked + span { background: var(--color-petroleo); color: var(--color-crema); }
-.planner-controls input:focus-visible + span { outline: 2px solid var(--color-petroleo); outline-offset: 3px; }
-.session-ticket {
-  --ticket-pad: clamp(1.4rem, 3.4vw, 4rem);
-  position: relative;
-  background: var(--color-petroleo);
-  color: var(--color-crema);
-  padding: var(--ticket-pad);
-  border-radius: 2rem;
-  transform: rotate(1deg);
-}
-.ticket-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #70827d; }
-.ticket-head b { font: 700 1.45rem var(--font-display); }
-.ticket-result { padding-block: clamp(1.6rem, 4vw, 4.5rem) 1.5rem; }
-.ticket-total { display: block; margin-block: .12em; font: 700 clamp(3.75rem, 7vw, 8rem)/1 var(--font-display); letter-spacing: -.04em; color: var(--color-menta); }
-.ticket-rate { font-weight: 700; }
-.ticket-difference { margin-top: .5rem; }
-.ticket-stamps {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: .4rem;
-  padding: 1.5rem var(--ticket-pad) 0;
-  margin-inline: calc(-1 * var(--ticket-pad));
-  border-top: 1px dashed #839a92;
-}
-.ticket-stamps::before, .ticket-stamps::after {
-  content: '';
-  position: absolute;
-  top: -.55rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  background: var(--color-menta);
-}
-.ticket-stamps::before { left: -.55rem; }
-.ticket-stamps::after { right: -.55rem; }
-.ticket-stamps i { flex: 1; max-width: 2.4rem; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--color-menta); }
-.ticket-stamps .filled { background: var(--color-menta); }
-@media (prefers-reduced-motion: no-preference) {
-  .ticket-stamps i, .planner-controls label span { transition: background-color 260ms ease, color 260ms ease; }
-}
-@media (max-width: 760px) {
-  .planner.section-card { grid-template-columns: minmax(0, 1fr); }
-  .session-ticket { transform: none; }
-}
-
 /* Mantener legibles las condiciones mientras cambia la altura del panel. */
 #tarifas > .depth-veil { display: none; }
 
-.planner-service { flex-basis: 100%; }
+
 .tarifas-conditions .conditions-body { display: flow-root; overflow: clip; }
 .tarifas-stage { position: relative; }
 
@@ -2399,3 +2324,8 @@ main#contenido {
 .tarifas-tabs:is(.more-left, .more-right) {
   mask-image: linear-gradient(to right, var(--tab-start, black), black 1.65rem, black calc(100% - 1.65rem), var(--tab-end, black));
 }
+
+.policy-index { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1.5rem; }
+.policy-index a { text-decoration: underline; text-underline-offset: .22em; }
+.policy-document section { border-top: 1px solid var(--rule); padding-bottom: 1.5rem; }
+.policy-document section h3 { margin: 1rem 0 .35rem; font-size: 1.18rem; }
